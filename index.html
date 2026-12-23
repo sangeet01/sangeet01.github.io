@@ -1584,8 +1584,8 @@
                     <h3 class="project-name">Numen</h3>
                     <p class="project-desc">
                         Dense retrieval models have a hard theoretical ceiling where their embedding dimension limits
-                        how many document combinations they can represent. DeepMind's 2025 LIMIT benchmark proved
-                        this formally, and state-of-the-art 7B parameter models like GritLM and E5-Mistral failed
+                        how many document combinations they can represent. The 2025 LIMIT benchmark (Weller et al.)
+                        proved this formally, and state-of-the-art 7B parameter models like GritLM and E5-Mistral failed
                         catastrophically on it, scoring below 13% Recall@100.
                     </p>
                     <p class="project-desc">
@@ -1593,11 +1593,9 @@
                             Hashing</strong>,
                         a training-free, vocabulary-free approach that maps text into vector spaces of arbitrary size
                         using deterministic CRC32 hashing of 3, 4, and 5-grams. No pretraining. No fine-tuning.
-                        Scale the dimension to 32768 and it simply works, outperforming everything including BM25 and
-                        making it <strong style="color: var(--accent);">the first dense retrieval model to beat sparse
-                            keyword
-                            search</strong>
-                        on the LIMIT benchmark.
+                        Scale the dimension to 32768 and it simply works: <strong style="color: var(--accent);">93.9%
+                            Recall@100 against BM25's 93.6%</strong>, the first dense retrieval model to beat
+                        sparse keyword search on the LIMIT benchmark.
                     </p>
                     <table class="benchmark-table">
                         <thead>
@@ -1694,18 +1692,18 @@
                         Structural Chemical Representation In Plain Text (SCRIPT) is a deterministic, sovereign
                         molecular notation system governed by a formal language grammar and a high-performance parsing
                         engine.
-                        Inspired by the algebraic recursion of Paninian grammar, SCRIPT derives the entire complexity of
-                        chemical space from a minimal set of generative axioms, replacing the non-deterministic
-                        heuristics of
-                        SMILES with a mathematically rigorous engine that ensures absolute state consistency and 100%
-                        round-trip fidelity.
+                        Inspired by the algebraic recursion of Paninian grammar, SCRIPT encodes valence rules as
+                        grammar constraints inside the parser itself, so invalid structures are rejected at parse
+                        time rather than after construction — and every molecule gets exactly one canonical string.
+                        Measured on 10,000 molecules: <strong style="color: var(--accent);">99.96% exact
+                            round-trip</strong>, 99.98% canonical idempotency, 262 passing unit tests.
                     </p>
                     <p class="project-desc">
                         Spanning the full spectrum from the simplest molecules like methane to the high-complexity
                         scaffolds of materials science research, SCRIPT provides a unified representation from
-                        macroscopic crystallography to quantum spin states. It is an RDKit-independent sovereign engine
-                        built from first principles to provide a mathematically stable "one true string" for every
-                        molecule, reaction, and material.
+                        macroscopic crystallography to quantum spin states. The parser and canonicalizer import only
+                        Lark — RDKit is an optional interop bridge, not a foundation — and the engine ships on PyPI as
+                        linearscript.
                     </p>
                     <div style="margin-top:1.5rem;">
                         <span class="project-stat">Parsing Engine</span>
@@ -1727,8 +1725,8 @@
                         <div class="stat-lbl">Paninian Grammar Model</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent2);">True</div>
-                        <div class="stat-lbl">100% Round-trip Fidelity</div>
+                        <div class="stat-num" style="color:var(--accent2);">99.96%</div>
+                        <div class="stat-lbl">Exact round-trip (10k molecules)</div>
                     </div>
                     <div class="stat-block">
                         <div class="stat-num" style="color:var(--accent3);">Any</div>
@@ -1752,25 +1750,23 @@
                     <p class="project-desc">
                         Keybox approaches this entirely in silico using a <strong
                             style="color:var(--accent3);">physics-based
-                            voxel platform</strong> grounded in 11-channel field theory and first-principles mechanics.
-                        Each voxel encodes the local chemical environment across physical channels like electrostatics,
-                        van der Waals, and hydrogen bonding to predict incompatibility before a single experiment is
-                        run.
+                            voxel platform</strong> grounded in 16-channel field theory and first-principles mechanics
+                        — Debye-Hückel electrostatics, Lennard-Jones, Flory-Huggins, and Arrhenius kinetics. Each
+                        voxel encodes the local chemical environment to predict incompatibility before a single
+                        experiment is run, with quantitative Volume-of-Incompatibility metrics reported with
+                        confidence intervals.
                     </p>
                     <p class="project-desc">
                         Under the hood, the system is driven by the <strong style="color:var(--card-accent);">Nibble
-                            Engine</strong>.
-                        This custom 64-bit C-core replaces traditional <strong
-                            style="color:var(--card-accent);">O(N³)</strong> molecular docking
-                        with <strong style="color:var(--card-accent);">Negative Space Matrix Multiplication</strong>.
-                        It reduces physical simulation to an <strong style="color:var(--card-accent);">O(1)</strong>
-                        field projection.
-                        This evaluates binding affinities in milliseconds and renders the traditional docking bottleneck
-                        obsolete.
+                            engine</strong>, a C-native voxel core: Tier 3 Langevin trajectory dynamics, Tier 4
+                        induced-fit breathing, and a production docking module (nibble_prod) with physics-inspired
+                        score calibration, <strong style="color:var(--card-accent);">MMFF94 refinement</strong>,
+                        and a <strong style="color:var(--card-accent);">PINCER minimax loop</strong>.
+                        Strictly chemical — no mock data; every run requires valid SMILES and RDKit.
                     </p>
                     <div style="margin-top:1.5rem;">
-                        <span class="project-stat">11-Channel Field Theory</span>
-                        <span class="project-stat">Negative Space Matrix</span>
+                        <span class="project-stat">16-Channel Field Theory</span>
+                        <span class="project-stat">Langevin Dynamics</span>
                         <span class="project-stat">C-Native</span>
                     </div>
                     <div style="margin-top:1.2rem;">
@@ -1780,20 +1776,20 @@
                 </div>
                 <div class="pcf-stats">
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent3);">11</div>
-                        <div class="stat-lbl">Physical channels per voxel</div>
+                        <div class="stat-num" style="color:var(--accent3);">16</div>
+                        <div class="stat-lbl">Interaction channels per voxel</div>
                     </div>
                     <div class="stat-block">
                         <div class="stat-num">0</div>
-                        <div class="stat-lbl">Lab experiments needed to screen</div>
+                        <div class="stat-lbl">Mock data in the engine</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent2);">O(1)</div>
-                        <div class="stat-lbl">Binding affinity complexity</div>
+                        <div class="stat-num" style="color:var(--accent2);">PINCER</div>
+                        <div class="stat-lbl">Minimax docking loop</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent); font-size: 2.1rem;">1ms / 30ms</div>
-                        <div class="stat-lbl">Coarse & Sniper latency</div>
+                        <div class="stat-num" style="color:var(--accent); font-size: 2.1rem;">MMFF94</div>
+                        <div class="stat-lbl">Docking refinement</div>
                     </div>
                 </div>
             </div>
@@ -1814,13 +1810,14 @@
                         target receptor.
                     </p>
                     <p class="project-desc">
-                        Powered by the <strong style="color:var(--card-accent);">Darwin-Gödel loop</strong>, Khukuri
-                        automates the entire discovery pipeline: from
-                        target identification and genomic mutation prediction to ultra-fast <strong
-                            style="color:var(--card-accent);">O(1)</strong> docking via the
-                        Nibble
-                        engine. It is a virtual lab designed to build "future-proof" antibiotics by anticipating and
-                        neutralizing the pathogen's next move before it occurs.
+                        Powered by the <strong style="color:var(--card-accent);">Darwin-Gödel loop</strong> and the
+                        PINCER engine, Khukuri runs the pipeline end to end: target ranking via PPI networks and
+                        Numen literature mining, resistance-landscape mapping across both vertical mutation and
+                        horizontal gene transfer, candidate evolution scored by
+                        <strong style="color:var(--card-accent);">KeyBox voxel docking</strong>, and ADMET plus
+                        synthesizability filtering. A persistent world model carries knowledge across runs. It is a
+                        research-grade virtual lab: core engines implemented and tested, with clearly-labelled
+                        offline fallbacks where live data sources are not yet wired.
                     </p>
                     <div style="margin-top:1.5rem;">
                         <span class="project-stat">PINCER Engine</span>
@@ -1838,16 +1835,16 @@
                         <div class="stat-lbl">Zero-sum Game Discovery Logic</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent);">O(1)</div>
-                        <div class="stat-lbl">Integrated Nibble Docking Speed</div>
+                        <div class="stat-num" style="color:var(--accent);">HGT</div>
+                        <div class="stat-lbl">Horizontal resistance mapping</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent2);">Future</div>
-                        <div class="stat-lbl">Resistant to Predicted Mutations</div>
+                        <div class="stat-num" style="color:var(--accent2);">ADMET</div>
+                        <div class="stat-lbl">Drug-likeness filtering</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent3);">Loop</div>
-                        <div class="stat-lbl">Autonomous Darwin-Gödel Cycle</div>
+                        <div class="stat-num" style="color:var(--accent3);">Memory</div>
+                        <div class="stat-lbl">Persistent world model</div>
                     </div>
                 </div>
             </div>
@@ -1858,21 +1855,22 @@
                     <div class="project-tag">Distributed Systems · Biology-Inspired Algorithms</div>
                     <h3 class="project-name">Gradient Hashing</h3>
                     <p class="project-desc">
-                        Since 1997, distributed load balancing has been trapped by an impossible triangle:
-                        you can have fast O(1) lookups (Maglev), low rehash churn (Ring Hashing), or spatial
-                        locality (Geo-Hashing), but never all three at once. Gradient Hashing breaks this
-                        constraint by replacing static permutation math with a <strong
-                            style="color:var(--accent2);">physics-based
-                            potential field equation</strong> modeled after how mycelial fungi route nutrients.
+                        Gradient Hashing builds one capacity-proportional, proximity-aware lookup table with
+                        <strong style="color:var(--accent2);">O(1) lookups</strong>. Every server gets table slots in
+                        proportion to its capacity, and empty slots are claimed by the nearest server that still
+                        has quota — approximating a capacity-weighted Voronoi diagram. The intuition is borrowed
+                        from how mycelial fungi route nutrients, and the repo is explicit that this is a design
+                        rationale, not a physical model.
                     </p>
                     <p class="project-desc">
                         The inspiration: in 2010, researchers showed that slime mould independently recreated
                         Tokyo's entire rail network by minimizing energy flow. Gradient Hashing asks the same
-                        question of server clusters, and gets the same elegant answer. Each routing decision
-                        is governed by gravity (distance pulls traffic to nearby nodes), pressure (load pushes
-                        traffic away from saturated nodes), and trust (a multiplicative filter that instantly
-                        isolates Byzantine nodes). The result is a liquid system: traffic flows to the optimal
-                        server and naturally spills to physical neighbors under load.
+                        question of server clusters, and gives an honest answer. In hash mode it runs at parity
+                        with Maglev (~0.47M vs ~0.49M req/s — both one O(1) table lookup). In spatial mode, where
+                        requests carry coordinates, average key→server distance drops ~90% (0.041 vs 0.426) at the
+                        cost of load balance under clustered traffic. Churn on server removal is 5.1% against the
+                        ideal 5%, and the sticky rebuild moves 0% of surviving keys. Byzantine handling is
+                        exclusion-based: detect, remove, rebuild.
                     </p>
                     <table class="benchmark-table">
                         <thead>
@@ -1885,35 +1883,41 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Lookup Speed</td>
+                                <td>Lookup complexity</td>
                                 <td>O(log N)</td>
                                 <td>O(1)</td>
                                 <td class="winner-cell">O(1)</td>
                             </tr>
                             <tr>
-                                <td>Throughput</td>
-                                <td>0.37M req/s</td>
-                                <td>0.43M req/s</td>
-                                <td class="winner-cell">1.10M req/s</td>
+                                <td>Throughput, hash mode</td>
+                                <td>~0.42M req/s</td>
+                                <td>~0.49M req/s</td>
+                                <td>~0.47M req/s</td>
                             </tr>
                             <tr>
-                                <td>Avg. Distance</td>
+                                <td>Avg. key→server distance</td>
                                 <td>0.425</td>
-                                <td>0.425</td>
+                                <td>0.426</td>
                                 <td class="winner-cell">0.041</td>
                             </tr>
                             <tr>
-                                <td>Byzantine Resilience</td>
-                                <td>94.8% fail</td>
-                                <td>94.9% fail</td>
-                                <td class="winner-cell">100% immune</td>
+                                <td>Churn on server removal</td>
+                                <td>6.8%</td>
+                                <td>5.4%</td>
+                                <td class="winner-cell">5.1%</td>
+                            </tr>
+                            <tr>
+                                <td>Success after exclude + rebuild</td>
+                                <td>100%</td>
+                                <td>100%</td>
+                                <td>100% (0% healthy keys moved)</td>
                             </tr>
                         </tbody>
                     </table>
                     <div style="margin-top:1.5rem;">
                         <span class="project-stat">Biological Principle</span>
                         <span class="project-stat">CDN</span>
-                        <span class="project-stat">Jupyter Notebook</span>
+                        <span class="project-stat">Python + pytest</span>
                     </div>
                     <div style="margin-top:1.2rem;">
                         <a href="https://github.com/sangeet01/gradient" target="_blank" class="project-link">View
@@ -1922,20 +1926,20 @@
                 </div>
                 <div class="pcf-stats">
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent2);">1.1M</div>
-                        <div class="stat-lbl">Requests/sec throughput</div>
+                        <div class="stat-num" style="color:var(--accent2);">0.47M</div>
+                        <div class="stat-lbl">Hash-mode req/s (Maglev parity)</div>
                     </div>
                     <div class="stat-block">
                         <div class="stat-num">90%</div>
-                        <div class="stat-lbl">Distance reduction vs Maglev</div>
+                        <div class="stat-lbl">Lower key→server distance (spatial)</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent3);">100%</div>
-                        <div class="stat-lbl">Byzantine fault immune</div>
+                        <div class="stat-num" style="color:var(--accent3);">0%</div>
+                        <div class="stat-lbl">Healthy keys moved on rebuild</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent);">28yr</div>
-                        <div class="stat-lbl">Old constraint broken</div>
+                        <div class="stat-num" style="color:var(--accent);">100%</div>
+                        <div class="stat-lbl">Lookup-table coverage</div>
                     </div>
                 </div>
             </div>
@@ -1946,66 +1950,67 @@
                     <div class="project-tag">Cryptography · Secure Messaging · PyPI</div>
                     <h3 class="project-name">Matryoshka Protocol</h3>
                     <p class="project-desc">
-                        Shannon's three pillars of cryptography (secrecy, authentication, and steganography)
-                        have never been achieved simultaneously in a single messaging system. Matryoshka Protocol
-                        is the first implementation to claim all three. Messages are hidden inside ordinary web
-                        traffic (JSON API responses, HTTP headers, EXIF metadata) with a mathematically proven
-                        detection probability approaching zero, making encrypted communication
-                        <strong style="color:#e05a5a;">statistically indistinguishable from regular browsing</strong>.
+                        Shannon's three pillars of cryptography (secrecy, authentication, and steganography) are
+                        rarely pursued together in one stack. Matryoshka Protocol is a research prototype that
+                        pursues all three — and documents exactly where it falls short. Messages are hidden inside
+                        ordinary web traffic (JSON API responses, HTTP headers, EXIF metadata) as base64-embedded
+                        cover objects. The honest caveat: this is
+                        <strong style="color:#e05a5a;">cover formatting, not proven steganography</strong> — a
+                        motivated inspector can detect and extract the payload.
                     </p>
                     <p class="project-desc">
-                        At its core is a novel <strong style="color:#e05a5a;">Fractal Group Ratchet</strong> :
-                        a group encryption algorithm with O(1) decryption complexity regardless of group size.
-                        Combined with Schnorr-based zero-knowledge proofs for self-healing session recovery,
-                        post-quantum
-                        Kyber-1024 + Dilithium hybrid cryptography, and a fully serverless P2P architecture with
-                        k-anonymity peer discovery. Ships as a Python library (on PyPI) and a Rust for performance.
+                        Secrecy comes from ratcheted AES-256-GCM; authentication from AEAD tags and Schnorr sigma
+                        proofs on secp256k1. Group messaging uses a symmetric broadcast key with counter-HKDF —
+                        one decrypt per message, with the honest trade-off that any member can impersonate any
+                        other. Post-quantum primitives are real (<strong style="color:#e05a5a;">Kyber512 +
+                        Dilithium2</strong> via liboqs), though the hybrid session flow is incomplete and the P2P
+                        layer is a simulated DHT. Ships as a Python library (on PyPI) and in Rust.
                     </p>
                     <table class="benchmark-table">
                         <thead>
                             <tr>
-                                <th>Feature</th>
-                                <th>Signal</th>
-                                <th>Matryoshka</th>
+                                <th>Property</th>
+                                <th>Status</th>
+                                <th>Reality</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Traffic Invisibility</td>
-                                <td>Detectable</td>
-                                <td class="winner-cell">ε→0 (math proven)</td>
+                                <td>Confidentiality</td>
+                                <td>✅ AEAD</td>
+                                <td class="winner-cell">AES-256-GCM, ratcheted message keys</td>
                             </tr>
                             <tr>
-                                <td>Group Encryption</td>
-                                <td>O(n) pairwise</td>
-                                <td class="winner-cell">O(1) Fractal Ratchet</td>
+                                <td>Forward secrecy</td>
+                                <td>✅ default</td>
+                                <td class="winner-cell">Per-message key ratcheting</td>
                             </tr>
                             <tr>
-                                <td>Session Recovery</td>
-                                <td>Full re-handshake</td>
-                                <td class="winner-cell">3-message self-heal</td>
+                                <td>Covertness</td>
+                                <td>⚠️ weak</td>
+                                <td>Detectable by inspection — no statistical mimicry</td>
                             </tr>
                             <tr>
-                                <td>Architecture</td>
-                                <td>Centralized servers</td>
-                                <td class="winner-cell">Decentralized P2P</td>
+                                <td>Authentication</td>
+                                <td>⚠️ partial</td>
+                                <td>AEAD tags only; no identity keys — MITM at setup possible</td>
                             </tr>
                             <tr>
-                                <td>Quantum Resistance</td>
-                                <td>Planned</td>
-                                <td class="winner-cell">Kyber-1024 + Dilithium</td>
+                                <td>Post-quantum</td>
+                                <td>✅ available</td>
+                                <td class="winner-cell">Kyber512 + Dilithium2; hybrid flow incomplete</td>
                             </tr>
                             <tr>
-                                <td>Message Speed</td>
-                                <td>50–100ms</td>
-                                <td class="winner-cell">~25ms (Rust)</td>
+                                <td>Group messaging</td>
+                                <td>⚠️ symmetric</td>
+                                <td>Shared broadcast key: O(1), no sender auth or revocation</td>
                             </tr>
                         </tbody>
                     </table>
                     <div style="margin-top:1.5rem;">
                         <span class="project-stat">Python + Rust</span>
                         <span class="project-stat">PyPI: matp</span>
-                        <span class="project-stat">Fractal Ratchet</span>
+                        <span class="project-stat">Research Prototype</span>
                     </div>
                     <div style="margin-top:1.2rem;">
                         <a href="https://github.com/sangeet01/matp" target="_blank" class="project-link">View
@@ -2017,19 +2022,19 @@
                 <div class="pcf-stats">
                     <div class="stat-block">
                         <div class="stat-num" style="color:#e05a5a;">O(1)</div>
-                        <div class="stat-lbl">Group decrypt for any size</div>
+                        <div class="stat-lbl">Group decrypt (broadcast key)</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent2);">ε→0</div>
-                        <div class="stat-lbl">Detection probability</div>
+                        <div class="stat-num" style="color:var(--accent2);">Weak</div>
+                        <div class="stat-lbl">Covertness — detectable by inspection</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num" style="color:var(--accent3);">25ms</div>
-                        <div class="stat-lbl">Per message in Rust</div>
+                        <div class="stat-num" style="color:var(--accent3);">Kyber512</div>
+                        <div class="stat-lbl">Post-quantum KEM (liboqs)</div>
                     </div>
                     <div class="stat-block">
-                        <div class="stat-num">3</div>
-                        <div class="stat-lbl">Messages to self-heal</div>
+                        <div class="stat-num">0</div>
+                        <div class="stat-lbl">Mock-crypto tests in CI</div>
                     </div>
                 </div>
             </div>
@@ -2104,7 +2109,7 @@
                     I have an arXiv paper on information retrieval, a benchmarked load balancer inspired
                     by slime mould, a pharmaceutical simulation platform, a molecular grammar for computational
                     chemistry,
-                    and a cryptographic protocol that mathematically proves its own undetectability.
+                    and a cryptographic protocol prototype that documents its own limitations honestly.
                     Chemistry is messy. Code is precise. I like both.
                 </p>
                 <p class="about-ps">
